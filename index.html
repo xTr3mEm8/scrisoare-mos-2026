@@ -24,7 +24,7 @@ body{min-height:100dvh;background:radial-gradient(120% 70% at 50% -10%,#2d5294 0
 .conf{z-index:8}
 .moon{position:fixed;top:14px;right:max(10px,calc(50% - 250px));width:40px;height:40px;opacity:.9;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf0,#efe1ad 70%);box-shadow:0 0 50px 8px #f3e6b355;z-index:0}
 .town{position:fixed;left:0;bottom:0;width:100%;height:110px;z-index:0;pointer-events:none}
-#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 14px calc(150px + env(safe-area-inset-bottom))}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 14px calc(200px + env(safe-area-inset-bottom))}
 .t1{font:400 clamp(32px,9vw,42px)/1.05 Lobster,Georgia,serif;color:var(--gold);text-align:center;margin:10px 0 18px;text-wrap:balance;text-shadow:0 3px 0 #0006}
 .t2{font:400 30px/1.1 Lobster,Georgia,serif;color:var(--gold);margin:6px 0 10px;text-align:center;text-wrap:balance}
 .center{text-align:center}.muted{color:var(--mut)}
@@ -152,12 +152,12 @@ input{font:600 18px/1.2 system-ui,sans-serif;padding:14px 16px;border-radius:12p
 <style>
 #vn{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:520px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
 #av,#bubble{pointer-events:auto}
-#av{width:92px;height:108px;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0009);cursor:pointer}
+#av{width:clamp(122px,34vw,156px);aspect-ratio:138/160;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0009);cursor:pointer}
 #av svg{width:100%;height:100%;display:block;overflow:visible}
 #av.jolt{animation:jolt .24s steps(2,end)}
 @keyframes jolt{0%{transform:translateY(-9px) scale(1.07,.95)}100%{transform:none}}
-#bubble{position:relative;flex:1;background:#fffdf6;color:#24170f;border-radius:18px;padding:11px 14px 14px;margin:0 0 24px;min-height:58px;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 24px #0009;cursor:pointer;transition:opacity .2s,transform .2s}
-#bubble::before{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fffdf6;border-left:0}
+#bubble{position:relative;flex:1;background:#fffdf6;color:#24170f;border-radius:18px;padding:11px 14px 14px;margin:0 0 46px;min-height:58px;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 24px #0009;cursor:pointer;transition:opacity .2s,transform .2s}
+#bubble::before{content:"";position:absolute;left:-9px;bottom:22px;border:9px solid transparent;border-right-color:#fffdf6;border-left:0}
 #bubble.hide{opacity:0;transform:translateY(8px);pointer-events:none}
 #bmore{position:absolute;right:12px;bottom:2px;font-size:12px;color:#a2341f;animation:bob .8s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
@@ -396,7 +396,7 @@ function mkCanvas(host, W, H) {
   host.insertAdjacentHTML('beforeend', '<div class="gbar"></div><canvas class="gc"></canvas>');
   const bar = host.querySelector('.gbar'), cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
   const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; ctx.scale(d, d);
-  const fit = () => { const avail = Math.max(260, innerHeight - 270); const w = Math.min(host.clientWidth || 340, avail * W / H, 440); cv.style.width = w + 'px'; cv.style.height = (w * H / W) + 'px'; };
+  const fit = () => { const avail = Math.max(260, innerHeight - 320); const w = Math.min(host.clientWidth || 340, avail * W / H, 440); cv.style.width = w + 'px'; cv.style.height = (w * H / W) + 'px'; };
   fit(); addEventListener('resize', fit);
   const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
   return { cv, ctx, bar, pos, off: () => removeEventListener('resize', fit) };
