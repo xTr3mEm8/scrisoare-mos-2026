@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scrisoare către Moș Crăciun</title>
+<meta name="claude:search" content="O scrisoare interactivă către Moș Crăciun, în limba română, care devine un mic joc de telefon. Cititorul își scrie numele, apoi joacă cinci mini-jocuri de Crăciun (Pong, Snake cu sanie, Flappy cu ren, memorie, prinde cadourile) contra unui personaj mic care schimbă poze ca într-un visual novel. La final apare o roată a norocului sau un contract de semnat. Noapte de iarnă cu ninsoare și căsuțe luminate.">
+<meta name="theme-color" content="#0d1b3a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lobster@5/index.css">
+<style>
+/* VOICE: jucăuș și cald, o glumă de familie făcută cu drag
+   IDEA: o scrisoare către Moș Crăciun care se transformă într-un mic visual novel cu mini-jocuri
+   PICTURE: noapte de iarnă cu ninsoare și căsuțe luminate; mini-Cristian jos schimbă pozele stop-motion
+   COLOUR and TYPE: albastru de noapte, roșu de Moș, auriu de stea; Lobster pentru titluri, Caveat pentru scrisoare
+   LAYOUT: o coloană de telefon; bara de dialog fixă jos, scena deasupra */
+:root{--n1:#0d1b3a;--n2:#173468;--red:#d22f3c;--red2:#9f1f2b;--gold:#f5c542;--gold2:#b8890f;--green:#1e8a54;--paper:#fff8e7;--ink:#2b1d16;--snow:#f4f8ff;--mut:#b9c7e6;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{min-height:100dvh;background:radial-gradient(120% 70% at 50% -10%,#2d5294 0%,var(--n2) 38%,var(--n1) 78%) fixed var(--n1);color:var(--snow);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#snow,.conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.conf{z-index:8}
+.moon{position:fixed;top:14px;right:max(10px,calc(50% - 250px));width:40px;height:40px;opacity:.9;border-radius:50%;background:radial-gradient(circle at 36% 34%,#fffdf0,#efe1ad 70%);box-shadow:0 0 50px 8px #f3e6b355;z-index:0}
+.town{position:fixed;left:0;bottom:0;width:100%;height:110px;z-index:0;pointer-events:none}
+#app{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:14px 14px calc(150px + env(safe-area-inset-bottom))}
+.t1{font:400 clamp(32px,9vw,42px)/1.05 Lobster,Georgia,serif;color:var(--gold);text-align:center;margin:10px 0 18px;text-wrap:balance;text-shadow:0 3px 0 #0006}
+.t2{font:400 30px/1.1 Lobster,Georgia,serif;color:var(--gold);margin:6px 0 10px;text-align:center;text-wrap:balance}
+.center{text-align:center}.muted{color:var(--mut)}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border:0;border-radius:14px;background:var(--red);color:#fff;font:700 17px/1.1 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 0 var(--red2),0 10px 22px #0007;cursor:pointer;touch-action:manipulation;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red2),0 6px 14px #0007}
+.btn.big{font-size:19px;padding:14px 28px}
+.btn.gold{background:var(--gold);color:#3a2700;box-shadow:0 4px 0 var(--gold2),0 10px 22px #0007}
+.btn.ghost{background:#ffffff14;box-shadow:inset 0 0 0 2px #ffffff40}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{background:#0a1631e0;border:1px solid #ffffff1f;border-radius:20px;padding:20px 18px;box-shadow:0 18px 40px #0006}
+.big-emoji{font-size:72px;text-align:center;line-height:1.1}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<svg class="town" viewBox="0 0 400 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+<style>
+#hud{position:sticky;top:0;z-index:4;margin:-14px -14px 14px;padding:10px 14px 8px;background:linear-gradient(#0d1b3af5,#0d1b3ac0);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-bottom:1px solid #ffffff1a}
+.hs{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;gap:8px;font-weight:700}
+.hs .hn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs .hn.r{text-align:right}
+.hs b{font:400 30px/1 Lobster,Georgia,serif;color:var(--gold)}
+.pips{display:flex;justify-content:center;gap:7px;margin-top:4px}
+.pips i{width:10px;height:10px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffffff55}
+.pips i.p{background:#3ccf86;box-shadow:none}.pips i.c{background:var(--red);box-shadow:none}
+</style>
+<div id="app">
+  <header id="hud" hidden>
+    <div class="hs"><span class="hn" id="hn"></span><b id="hp">0</b><span>:</span><b id="hc">0</b><span class="hn r" id="hme"></span></div>
+    <div class="pips" id="pips"></div>
+  </header>
+  <main id="stage"></main>
+</div>
+
+<style>
+.paper{position:relative;background:var(--paper) repeating-linear-gradient(180deg,transparent 0 31px,#eadbb9 31px 32px);color:var(--ink);border-radius:6px;padding:24px 22px 26px;font:400 24px/32px Caveat,"Segoe Print","Comic Sans MS",cursive;box-shadow:0 20px 44px #0009;transform:rotate(-.6deg)}
+.paper p{margin:0;text-indent:1.4em}
+.paper p.greet,.paper p.sign{text-indent:0}
+.paper .sign{text-align:right;margin-top:10px}
+.stampx{float:right;margin:2px -2px 8px 12px;width:64px;height:76px;background:#fff;border:3px dotted #d9c9a6;display:grid;place-items:center;align-content:center;gap:4px;transform:rotate(6deg);box-shadow:0 2px 6px #0003;font-size:30px;line-height:1}
+.stampx small{font:700 9px/1 system-ui,sans-serif;color:var(--red)}
+form.card{display:grid;gap:14px}
+label{font-weight:600}
+input{font:600 18px/1.2 system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:2px solid #ffffff33;background:#fff;color:#1b1209;min-height:52px;width:100%}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.glist{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.glist li{display:flex;gap:14px;align-items:center;padding:12px 14px;border-radius:14px;background:#ffffff10;border:1px solid #ffffff18}
+.glist .ge{font-size:30px;width:40px;text-align:center;flex:none}
+.glist small{display:block;color:var(--mut);font-size:14px}
+.glist li.done{opacity:.5}
+.glist li.now{border-color:var(--gold);background:#f5c5421f}
+.gintro,.result{text-align:center}
+.gintro .gicon{font-size:64px;line-height:1.1;margin:4px 0}
+.gnum{font-size:14px;color:var(--mut);font-weight:700}
+.rec{display:inline-block;margin:6px 0 4px;padding:6px 14px;border-radius:999px;background:#f5c5422a;color:var(--gold);font-weight:700}
+.score{font-size:20px;font-weight:700}.score b{font:400 32px Lobster,Georgia,serif;color:var(--gold)}
+.result.win{box-shadow:0 0 0 2px #3ccf8666,0 18px 40px #0006}
+</style>
+
+<style>
+.gwrap{display:flex;flex-direction:column;align-items:center;gap:8px}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;max-width:440px;font-weight:700;font-size:17px;padding:0 4px}
+.gbar b{color:var(--gold);font-variant-numeric:tabular-nums}
+.gc{display:block;border-radius:16px;touch-action:none;box-shadow:0 0 0 3px #ffffff1c,0 16px 34px #0009;background:#0a1530;user-select:none;-webkit-user-select:none}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;width:100%;max-width:400px}
+.mc{aspect-ratio:3/4;border:0;padding:0;background:none;perspective:600px;cursor:pointer;touch-action:manipulation}
+.mc .in{position:relative;display:block;width:100%;height:100%;transition:transform .35s;transform-style:preserve-3d}
+.mc.up .in{transform:rotateY(180deg)}
+.mc .bk,.mc .fr{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center}
+.mc .bk{background:radial-gradient(circle at 50% 50%,#ffffff30 0 3px,transparent 4px) 0 0/14px 14px,var(--red);box-shadow:inset 0 0 0 3px #fff6,0 6px 12px #0006}
+.mc .fr{transform:rotateY(180deg);background:#fffdf3;font-size:clamp(26px,9vw,38px);box-shadow:0 6px 12px #0006}
+.mc.ok .fr{box-shadow:0 0 0 3px var(--gold),0 0 18px #f5c542aa}
+.whack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:380px}
+.hole{position:relative;aspect-ratio:1/1.05;overflow:hidden;border-radius:12px;background:linear-gradient(#ffffff06,#ffffff16)}
+.pop{position:absolute;left:12%;right:12%;bottom:26%;height:62%;border:0;background:none;color:inherit;font-size:clamp(34px,11vw,48px);line-height:1;transform:translateY(110%);transition:transform .11s;cursor:pointer;padding:0;touch-action:manipulation}
+.pop.up{transform:translateY(0)}
+.chim{position:absolute;left:10%;right:10%;bottom:0;height:30%;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,transparent 0 18px,#6e2a20 18px 20px),repeating-linear-gradient(0deg,#9a3f30 0 9px,#6e2a20 9px 11px);box-shadow:0 -6px 0 -1px #eef4ff,inset 0 -8px 10px #0005;pointer-events:none}
+.fl{position:absolute;left:50%;top:14%;transform:translateX(-50%);font:800 22px system-ui,sans-serif;color:#7dffb5;pointer-events:none;animation:fl .7s forwards;text-shadow:0 2px 4px #000;z-index:2}
+.fl.bad{color:#ff7a7a}
+@keyframes fl{to{transform:translate(-50%,-26px);opacity:0}}
+.react{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;max-width:400px;aspect-ratio:1/1;border-radius:22px;border:0;background:#0a1631;color:#fff;font:700 19px/1.3 system-ui,sans-serif;box-shadow:inset 0 0 0 2px #ffffff22;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;padding:16px}
+.rstar{width:58%;fill:#2a3b63}
+.react.go{background:#13244a}.react.go .rstar{fill:var(--gold);filter:drop-shadow(0 0 24px #f5c542)}
+.react.early{box-shadow:inset 0 0 0 3px var(--red)}
+.fate{text-align:center;width:100%}
+.rules{color:var(--mut);font-weight:600;margin:0}
+.duel{display:flex;justify-content:center;align-items:center;gap:18px;margin:16px 0}
+.hand{width:110px;height:110px;border-radius:24px;display:grid;place-items:center;font-size:58px;background:#ffffff12;box-shadow:inset 0 0 0 2px #ffffff26}
+.hand.jig{animation:jig .3s steps(2) infinite}
+@keyframes jig{50%{transform:translateY(-10px) rotate(-6deg)}}
+.duel small{display:block;font-size:13px;color:var(--mut);font-weight:700;margin-top:4px}
+.vs{font:400 28px Lobster,Georgia,serif;color:var(--gold)}
+.fopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fo{flex-direction:column;font-size:34px;padding:10px 4px;gap:4px}.fo small{font-size:14px}
+.fmsg{font-weight:700;font-size:18px;min-height:2.8em;margin:14px 0 0}
+</style>
+
+<style>
+.contract h3{font:400 34px/1.1 Lobster,Georgia,serif;color:var(--red);margin:0;text-align:center}
+.contract .sub{text-align:center;font-size:20px;color:#7b6347;margin-bottom:8px}
+.contract p{text-indent:0;margin:0 0 6px}
+.contract ul{margin:0 0 8px;padding-left:1.2em}
+.contract .fine{font:500 14px/1.4 system-ui,sans-serif;color:#7b6347;margin-top:6px}
+.sig{position:relative;height:120px;margin-top:10px;border-bottom:2px solid #6b5640;touch-action:none}
+.sig canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.sig span{position:absolute;left:0;bottom:6px;font-size:22px;color:#a08868;pointer-events:none}
+.stamp{position:absolute;right:16px;bottom:56px;padding:6px 14px;border:4px solid #c22;border-radius:10px;color:#c22;font:900 30px/1 system-ui,sans-serif;transform:rotate(-12deg);opacity:.85;animation:stampin .36s steps(3) both}
+@keyframes stampin{0%{transform:rotate(-12deg) scale(2.4);opacity:0}100%{transform:rotate(-12deg) scale(1);opacity:.85}}
+.wheelbox{position:relative;width:min(82vw,320px);aspect-ratio:1;margin:12px auto 0}
+.wheelbox svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 24px #0009)}
+.pin{position:absolute;left:50%;top:-10px;transform:translateX(-50%);border:16px solid transparent;border-top:30px solid var(--gold);border-bottom:0;z-index:2;filter:drop-shadow(0 3px 2px #0009)}
+.fineprint{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}
+.vouchers{display:grid;gap:10px;margin:16px 0}
+.vch{background:linear-gradient(90deg,var(--red) 0 10px,var(--paper) 10px);color:var(--ink);border-radius:12px;padding:12px 16px 12px 26px;box-shadow:0 10px 22px #0007;transform:rotate(var(--r,0deg))}
+.vch .vt{display:block;font:700 13px/1 system-ui,sans-serif;color:var(--red)}
+.vch b{display:block;font:400 28px/1.15 Lobster,Georgia,serif;margin:4px 0 2px}
+.vch small{color:#7b6347;font-weight:600;font-size:14px}
+</style>
+
+<style>
+#vn{position:fixed;left:0;right:0;bottom:0;z-index:5;max-width:520px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;padding:0 10px calc(8px + env(safe-area-inset-bottom));pointer-events:none}
+#av,#bubble{pointer-events:auto}
+#av{width:92px;height:108px;flex:none;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px #0009);cursor:pointer}
+#av svg{width:100%;height:100%;display:block;overflow:visible}
+#av.jolt{animation:jolt .24s steps(2,end)}
+@keyframes jolt{0%{transform:translateY(-9px) scale(1.07,.95)}100%{transform:none}}
+#bubble{position:relative;flex:1;background:#fffdf6;color:#24170f;border-radius:18px;padding:11px 14px 14px;margin:0 0 24px;min-height:58px;font:600 15px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 10px 24px #0009;cursor:pointer;transition:opacity .2s,transform .2s}
+#bubble::before{content:"";position:absolute;left:-9px;bottom:16px;border:9px solid transparent;border-right-color:#fffdf6;border-left:0}
+#bubble.hide{opacity:0;transform:translateY(8px);pointer-events:none}
+#bmore{position:absolute;right:12px;bottom:2px;font-size:12px;color:#a2341f;animation:bob .8s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+</style>
+<div id="vn">
+  <div id="av" aria-hidden="true"></div>
+  <div id="bubble" class="hide" role="status" aria-live="polite"><span id="btext"></span><span id="bmore" hidden>▼</span></div>
+</div>
+
+<script>
+{
+/* ======================= DE EDITAT =======================
+   Recordurile lui Cristian: joacă fiecare joc și pune aici scorul tău real. */
+const CONFIG = {
+  nume: 'Cristian',
+  tata: {
+    afisat: 'Nicușor',
+    scurt: 'Nicu',
+    alias: ['nicu', 'nicusor', 'nicusoru', 'nicolae', 'nicolai', 'nic', 'niki', 'nicky', 'tata', 'tati', 'taticu', 'taticul', 'tatal', 'dad', 'daddy', 'father', 'papa'],
+    jocuri: ['pong', 'snake', 'reactie', 'flappy'],
+    final: 'Mersi, tati! Știam eu că ești un Moș corect. ❤️'
+  },
+  mama: {
+    afisat: 'Silvia',
+    scurt: 'Silvia',
+    alias: ['silvia', 'silvi', 'silvica', 'silviuta', 'sisi', 'mama', 'mami', 'mamica', 'mamico', 'mom', 'mommy', 'mum', 'mother'],
+    jocuri: ['prinde', 'memorie', 'spiridusi', 'flappy'],
+    final: 'Mersi, mami! Cel mai bun Moș din lume. ❤️'
+  },
+  mos: {
+    jocuri: ['pong', 'prinde', 'memorie', 'snake'],
+    final: 'Mulțumesc, Moșule! Ne vedem pe 24. 🎄'
+  },
+  record: { snake: 8, flappy: 5, prinde: 20, memorie: 40, spiridusi: 14, reactie: 330 },
+  cadouri: [
+    { nume: 'GTA VI', nota: 'Valabil la lansare' },
+    { nume: 'Fable', nota: 'Valabil la lansare' },
+    { nume: 'Încă un joc', nota: 'La alegere, mai încolo' }
+  ],
+  cadouriText: 'GTA VI, Fable și încă un joc, mai încolo'
+};
+/* ========================================================= */
+
+const R = CONFIG.record, ME = CONFIG.nume;
+const SANTA = ['mos', 'mosu', 'mosul', 'craciun', 'santa', 'claus'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- orășelul de jos ---------- */
+(function town() {
+  let x = -12, out = '', s = 11;
+  const r = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+  while (x < 412) {
+    const w = 34 + r() * 30, h = 30 + r() * 36, base = 110, top = base - h, rh = 12 + r() * 10;
+    if (r() < .55) out += `<rect x="${x + w * .66}" y="${top - rh * .75}" width="7" height="${rh * .75 + 4}" fill="#081430"/>`;
+    out += `<path d="M${x} ${base}V${top}L${x + w / 2} ${top - rh}L${x + w} ${top}V${base}Z" fill="#081430"/>`;
+    out += `<path d="M${x - 2} ${top + 1}L${x + w / 2} ${top - rh - 1}L${x + w + 2} ${top + 1}L${x + w} ${top + 4}L${x + w / 2} ${top - rh + 4}L${x} ${top + 4}Z" fill="#dfe9ff" opacity=".9"/>`;
+    const n = w > 48 ? 2 : 1;
+    for (let k = 0; k < n; k++) if (r() < .8) out += `<rect x="${x + (n === 2 ? (k ? w * .6 : w * .18) : w * .38)}" y="${top + 10}" width="${w * .22}" height="10" rx="1.5" fill="#ffd36b"/>`;
+    x += w + 2 + r() * 8;
+  }
+  $('.town').innerHTML = out;
+})();
+
+/* ---------- ninsoare ---------- */
+const snowC = $('#snow'), sctx = snowC.getContext('2d');
+let flakes = [], SW = 0, SH = 0;
+function snowDraw() {
+  sctx.clearRect(0, 0, SW, SH); sctx.fillStyle = '#fff';
+  for (const f of flakes) { sctx.globalAlpha = f.a; sctx.beginPath(); sctx.arc(f.x, f.y, f.r, 0, 6.283); sctx.fill(); }
+  sctx.globalAlpha = 1;
+}
+function snowSize() {
+  const d = Math.min(1.5, devicePixelRatio || 1); SW = innerWidth; SH = innerHeight;
+  snowC.width = SW * d; snowC.height = SH * d; sctx.setTransform(d, 0, 0, d, 0, 0);
+  flakes = Array.from({ length: Math.round(Math.min(110, SW * SH / 9000)) }, () => ({ x: Math.random() * SW, y: Math.random() * SH, r: rnd(1, 3.2), v: rnd(18, 48), p: Math.random() * 6.28, a: rnd(.4, .9) }));
+  snowDraw();
+}
+snowSize(); addEventListener('resize', snowSize);
+if (!RM) {
+  let last = performance.now();
+  const tick = t => {
+    const dt = Math.min(.05, (t - last) / 1000); last = t;
+    for (const f of flakes) { f.y += f.v * dt; f.p += dt; f.x += Math.sin(f.p) * f.r * .25; if (f.y > SH + 4) { f.y = -4; f.x = Math.random() * SW; } }
+    snowDraw(); requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ---------- mini-Cristian (stop-motion) ---------- */
+const SK = '#f2c6a0', HAIR = '#3a2418', RED = '#d22f3c', RED2 = '#b52433', WHITE = '#fbfbf7', GREEN = '#1e8a54', INK = '#2a1a12';
+const ARMS = {
+  idle: [[[40, 108], [33, 126], [30, 141]], [[80, 108], [87, 126], [90, 141]]],
+  wave0: [[[40, 108], [33, 126], [30, 141]], [[80, 108], [100, 100], [104, 76]]],
+  wave1: [[[40, 108], [33, 126], [30, 141]], [[80, 108], [102, 104], [114, 82]]],
+  point: [[[40, 108], [33, 126], [30, 141]], [[80, 108], [102, 108], [118, 98]]],
+  cheer0: [[[40, 108], [26, 94], [22, 70]], [[80, 108], [94, 94], [98, 70]]],
+  cheer1: [[[40, 108], [24, 98], [14, 78]], [[80, 108], [96, 98], [106, 78]]],
+  shock: [[[40, 108], [24, 104], [31, 82]], [[80, 108], [96, 104], [89, 82]]],
+  cross: [[[40, 108], [44, 124], [74, 118]], [[80, 108], [76, 126], [46, 121]]],
+  sad: [[[42, 108], [38, 126], [37, 142]], [[78, 108], [82, 126], [83, 142]]],
+  think: [[[40, 108], [33, 126], [30, 141]], [[80, 108], [100, 120], [73, 92]]],
+  shrug: [[[40, 108], [24, 114], [16, 100]], [[80, 108], [96, 114], [104, 100]]]
+};
+const POSES = {
+  idle: { a: 'idle', f: 'normal' },
+  wave: { a: f => f ? 'wave1' : 'wave0', f: 'happy' },
+  point: { a: 'point', f: 'normal' },
+  cheer: { a: f => f ? 'cheer1' : 'cheer0', f: 'happy', jump: 1 },
+  shocked: { a: 'shock', f: 'shocked', front: 1 },
+  smug: { a: 'cross', f: 'smug' },
+  sad: { a: 'sad', f: 'sad', dy: 2, tilt: 5 },
+  think: { a: 'think', f: 'think', front: 1, tilt: -4 },
+  shrug: { a: 'shrug', f: 'smug' }
+};
+const LN = `stroke="${INK}" stroke-width="2.7" fill="none" stroke-linecap="round" stroke-linejoin="round"`;
+const EYE = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="3.4" ry="4.4" fill="${INK}"/><circle cx="${x + 1.2}" cy="${y - 1.7}" r="1.25" fill="#fff"/>`;
+const MOUTH = {
+  smile: `<path d="M53 79Q60 85 67 79" ${LN}/>`,
+  grin: `<path d="M51 77Q60 91 69 77Z" fill="#7a1f24" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/><path d="M55.5 84Q60 81.5 64.5 84Q60 88 55.5 84Z" fill="#e66b6b"/>`,
+  o: `<ellipse cx="60" cy="82" rx="4.6" ry="5.6" fill="#7a1f24" stroke="${INK}" stroke-width="1.8"/>`,
+  smirk: `<path d="M53 81Q62 84 68 76" ${LN}/>`,
+  frown: `<path d="M53 84Q60 77 67 84" ${LN}/>`,
+  flat: `<path d="M57 81H65" ${LN}/>`,
+  talk: `<path d="M54 79Q60 88 66 79Z" fill="#7a1f24" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`
+};
+const FACES = {
+  normal: [EYE(48, 65) + EYE(72, 65), 'smile'],
+  blink: [`<path d="M44 66Q48 68 52 66M68 66Q72 68 76 66" ${LN}/>`, 'smile'],
+  happy: [`<path d="M43.5 67Q48 60 52.5 67M67.5 67Q72 60 76.5 67" ${LN}/>`, 'grin'],
+  shocked: [`<path d="M42 51Q48 46 54 50M66 50Q72 46 78 51" ${LN}/><circle cx="48" cy="65" r="6.2" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="48" cy="65.5" r="2.6" fill="${INK}"/><circle cx="72" cy="65" r="6.2" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="72" cy="65.5" r="2.6" fill="${INK}"/>`, 'o'],
+  smug: [`<path d="M43 57L53 56M67 54Q72 50 78 53M43 65H53M67 65H77" ${LN}/><path d="M44.5 65A3.5 3.5 0 0 0 51.5 65ZM68.5 65A3.5 3.5 0 0 0 75.5 65Z" fill="${INK}"/>`, 'smirk'],
+  sad: [`<path d="M42 58L53 54M67 54L78 58" ${LN}/>` + EYE(48, 67) + EYE(72, 67) + `<path d="M79 71q-3.2 5 0 7.5q3.2-2.5 0-7.5Z" fill="#8fd0ff"/>`, 'frown'],
+  think: [`<path d="M42 55Q48 52 54 54M66 52Q72 49 78 52" ${LN}/>` + EYE(50, 63) + EYE(74, 63), 'flat']
+};
+const AV = { pose: 'idle', f: 0, blink: false, talking: false, m: 0 };
+const avEl = $('#av');
+const arm = p => `<path d="M${p[0]}Q${p[1]} ${p[2]}" fill="none" stroke="${RED2}" stroke-width="10" stroke-linecap="round"/><circle cx="${p[2][0]}" cy="${p[2][1]}" r="5.6" fill="${SK}"/>`;
+function head(fk) {
+  let [eyes, mk] = FACES[fk];
+  if (AV.talking && AV.m && fk !== 'shocked') mk = 'talk';
+  return `<circle cx="26" cy="67" r="6.5" fill="${SK}"/><circle cx="94" cy="67" r="6.5" fill="${SK}"/>
+  <circle cx="60" cy="64" r="34" fill="${SK}"/>
+  <path d="M27 60Q29 42 46 41H74Q91 42 93 60Q88 53 82 55Q77 48 69 52Q61 46 53 52Q45 47 39 54Q33 52 27 60Z" fill="${HAIR}"/>
+  <path d="M27 45C31 13 66-2 93 12C103 17 109 26 109 36L100 37C98 29 93 25 87 24C90 31 93 38 95 45Z" fill="${RED}"/>
+  <rect x="23" y="38" width="74" height="13" rx="6.5" fill="${WHITE}"/><circle cx="105" cy="39" r="7.5" fill="${WHITE}"/>
+  <ellipse cx="41" cy="76" rx="5.5" ry="3.2" fill="#ee8f8f" opacity=".55"/><ellipse cx="79" cy="76" rx="5.5" ry="3.2" fill="#ee8f8f" opacity=".55"/>
+  ${eyes}${MOUTH[mk]}`;
+}
+function avSVG() {
+  const P = POSES[AV.pose] || POSES.idle, f = RM ? 0 : AV.f;
+  const an = typeof P.a === 'function' ? P.a(f) : P.a;
+  const arms = ARMS[an].map(arm).join('') + (AV.pose === 'point' ? `<path d="M118 98L127 95" stroke="${SK}" stroke-width="4" stroke-linecap="round"/>` : '');
+  const bob = f * 1.2 + (P.dy || 0) - (P.jump && f ? 4 : 0);
+  let fk = P.f;
+  if (AV.blink && (fk === 'normal' || fk === 'think' || fk === 'sad')) fk = 'blink';
+  return `<svg viewBox="-4 -4 138 160"><ellipse cx="60" cy="152" rx="32" ry="4.5" fill="#000" opacity=".35"/>
+  <g transform="translate(0 ${bob})">
+    <path d="M33 153L37 109Q60 95 83 109L87 153Z" fill="${RED}"/><path d="M34 148H86" stroke="${WHITE}" stroke-width="7"/>
+    ${P.front ? '' : arms}
+    <g transform="rotate(${P.tilt || 0} 60 96)">${head(fk)}</g>
+    <path d="M41 99Q60 110 79 99L81 107Q60 118 39 107Z" fill="${GREEN}"/><path d="M69 108L76 130L67 127Z" fill="${GREEN}"/>
+    ${P.front ? arms : ''}
+  </g></svg>`;
+}
+function avDraw() { avEl.innerHTML = avSVG(); }
+function setPose(p) {
+  if (!POSES[p]) p = 'idle';
+  if (p !== AV.pose) { AV.pose = p; avEl.classList.remove('jolt'); void avEl.offsetWidth; avEl.classList.add('jolt'); }
+  avDraw();
+}
+if (!RM) setInterval(() => { AV.f ^= 1; avDraw(); }, 420);
+setInterval(() => { if (AV.talking) { AV.m ^= 1; avDraw(); } }, 130);
+(function blinkLoop() { setTimeout(() => { AV.blink = true; avDraw(); setTimeout(() => { AV.blink = false; avDraw(); blinkLoop(); }, 140); }, rnd(2200, 5200)); })();
+avDraw();
+
+/* ---------- dialog ---------- */
+const vn = $('#vn'), bub = $('#bubble'), btx = $('#btext'), bmore = $('#bmore');
+let typing = null, waiter = null, talkId = 0;
+vn.addEventListener('click', () => { if (typing) typing(); });
+function say(text, pose, id) {
+  if (id === undefined) talkId++;
+  if (waiter) waiter();
+  if (typing) typing();
+  if (pose) setPose(pose);
+  bub.classList.remove('hide'); bmore.hidden = true;
+  return new Promise(res => {
+    const ch = [...text]; let i = 0; AV.talking = true;
+    const t = setInterval(() => { i++; btx.textContent = ch.slice(0, i).join(''); if (i >= ch.length) fin(); }, 26);
+    function fin() { clearInterval(t); btx.textContent = text; AV.talking = false; AV.m = 0; typing = null; avDraw(); res(); }
+    typing = fin;
+  });
+}
+function waitTap(ms) {
+  bmore.hidden = false;
+  return new Promise(r => {
+    const fin = () => { clearTimeout(to); vn.removeEventListener('click', fin); bmore.hidden = true; waiter = null; r(); };
+    const to = setTimeout(fin, ms); vn.addEventListener('click', fin); waiter = fin;
+  });
+}
+async function talk(lines) {
+  const id = ++talkId;
+  for (let k = 0; k < lines.length; k++) {
+    if (id !== talkId) return;
+    await say(lines[k][1], lines[k][0], id);
+    if (id !== talkId) return;
+    if (k < lines.length - 1) await waitTap(2200 + lines[k][1].length * 40);
+  }
+}
+
+/* ---------- confetti ---------- */
+function confetti() {
+  if (RM) return;
+  const c = document.createElement('canvas'); c.className = 'conf'; document.body.appendChild(c);
+  const d = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; c.width = W * d; c.height = H * d;
+  const x = c.getContext('2d'); x.scale(d, d);
+  const cols = ['#f5c542', '#d22f3c', '#3ccf86', '#ffffff', '#5aa9ff'];
+  const ps = Array.from({ length: 150 }, () => ({ x: W / 2 + rnd(-40, 40), y: H * .38, vx: rnd(-260, 260), vy: rnd(-560, -200), r: rnd(0, 6.28), vr: rnd(-8, 8), w: rnd(6, 10), h: rnd(3, 6), c: pick(cols) }));
+  const t0 = performance.now(); let last = t0;
+  const f = t => {
+    const dt = Math.min(.05, (t - last) / 1000); last = t; x.clearRect(0, 0, W, H);
+    for (const p of ps) { p.vy += 700 * dt; p.vx *= .99; p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.vr * dt; x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c; x.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); x.restore(); }
+    if (t - t0 < 3500) requestAnimationFrame(f); else c.remove();
+  };
+  requestAnimationFrame(f);
+}
+
+/* ---------- ajutoare pentru jocuri ---------- */
+function mkCanvas(host, W, H) {
+  host.insertAdjacentHTML('beforeend', '<div class="gbar"></div><canvas class="gc"></canvas>');
+  const bar = host.querySelector('.gbar'), cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
+  const d = Math.min(2, devicePixelRatio || 1); cv.width = W * d; cv.height = H * d; ctx.scale(d, d);
+  const fit = () => { const avail = Math.max(260, innerHeight - 270); const w = Math.min(host.clientWidth || 340, avail * W / H, 440); cv.style.width = w + 'px'; cv.style.height = (w * H / W) + 'px'; };
+  fit(); addEventListener('resize', fit);
+  const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * H / r.height]; };
+  return { cv, ctx, bar, pos, off: () => removeEventListener('resize', fit) };
+}
+function loop(fn) {
+  let id, last = performance.now(), on = true;
+  const f = t => { if (!on) return; const dt = Math.min(.05, (t - last) / 1000); last = t; fn(dt, t); if (on) id = requestAnimationFrame(f); };
+  id = requestAnimationFrame(f);
+  return () => { on = false; cancelAnimationFrame(id); };
+}
+const mkStars = (W, H, n) => Array.from({ length: n }, () => [Math.random() * W, Math.random() * H, rnd(.2, .8)]);
+function sky(c, W, H, stars) {
+  const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0b1734'); g.addColorStop(1, '#1d3b72');
+  c.fillStyle = g; c.fillRect(0, 0, W, H); c.fillStyle = '#fff';
+  for (const s of stars) { c.globalAlpha = s[2]; c.fillRect(s[0], s[1], 1.6, 1.6); }
+  c.globalAlpha = 1;
+}
+function txt(c, t, x, y, size, col, font) { c.font = `${size}px ${font || 'Lobster, Georgia, serif'}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(String(t), x, y); }
+function banner(c, W, H, t) { c.fillStyle = '#0009'; c.fillRect(0, 0, W, H); txt(c, t, W / 2, H / 2, 40, '#f5c542'); }
+function rr(c, x, y, w, h, r) { c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, r); else c.rect(x, y, w, h); }
+function present(c, x, y, s, col, rib) {
+  c.fillStyle = col; rr(c, x - s / 2, y - s / 2 + s * .08, s, s * .92, s * .14); c.fill();
+  c.fillStyle = rib; c.fillRect(x - s * .09, y - s / 2 + s * .08, s * .18, s * .92); c.fillRect(x - s / 2, y - s * .05, s, s * .16);
+  c.beginPath(); c.ellipse(x - s * .17, y - s * .44, s * .17, s * .1, -.45, 0, 6.283); c.fill();
+  c.beginPath(); c.ellipse(x + s * .17, y - s * .44, s * .17, s * .1, .45, 0, 6.283); c.fill();
+}
+function star(c, x, y, r, col) {
+  c.fillStyle = col; c.beginPath();
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, k = i % 2 ? r * .45 : r; c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); }
+  c.closePath(); c.fill();
+}
+function coal(c, x, y, r) {
+  c.fillStyle = '#24262b'; c.beginPath();
+  for (let i = 0; i < 7; i++) { const a = i / 7 * 6.283, k = r * (i % 2 ? .82 : 1); c.lineTo(x + Math.cos(a) * k, y + Math.sin(a) * k); }
+  c.closePath(); c.fill(); c.fillStyle = '#50545e'; c.beginPath(); c.arc(x - r * .3, y - r * .3, r * .28, 0, 6.283); c.fill();
+}
+function cane(c, x, y, w, h) {
+  c.save(); rr(c, x, y, w, h, h / 2); c.fillStyle = '#fff'; c.fill(); c.clip();
+  c.strokeStyle = '#d22f3c'; c.lineWidth = 6;
+  for (let i = -h; i < w + h; i += 14) { c.beginPath(); c.moveTo(x + i, y + h); c.lineTo(x + i + h, y); c.stroke(); }
+  c.restore();
+}
+function snowball(c, x, y, r) { const g = c.createRadialGradient(x - r * .35, y - r * .35, 1, x, y, r); g.addColorStop(0, '#fff'); g.addColorStop(1, '#bcd8f5'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 6.283); c.fill(); }
+function sleigh(c, x, y, s, face) {
+  c.save(); c.translate(x, y); c.scale(face, 1);
+  c.strokeStyle = '#f5c542'; c.lineWidth = 3; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-s * .42, s * .34); c.lineTo(s * .28, s * .34); c.quadraticCurveTo(s * .5, s * .34, s * .44, s * .12); c.stroke();
+  c.fillStyle = '#d22f3c'; c.beginPath(); c.moveTo(-s * .44, -s * .3); c.lineTo(-s * .1, -s * .12); c.quadraticCurveTo(s * .4, -s * .14, s * .4, s * .2); c.lineTo(-s * .44, s * .24); c.closePath(); c.fill();
+  c.fillStyle = '#f5c542'; c.fillRect(-s * .44, s * .06, s * .82, s * .06);
+  c.restore();
+}
+function deer(c, x, y, ang, flap) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.strokeStyle = '#6b4423'; c.lineWidth = 3; c.lineCap = 'round';
+  const l = flap ? 5 : 0;
+  c.beginPath(); c.moveTo(-8, 6); c.lineTo(-12 - l, 14); c.moveTo(-3, 7); c.lineTo(-6 - l, 15); c.moveTo(6, 6); c.lineTo(9 + l, 13); c.moveTo(10, 5); c.lineTo(14 + l, 12); c.stroke();
+  c.fillStyle = '#9a6234'; c.beginPath(); c.ellipse(0, 0, 15, 10, 0, 0, 6.283); c.fill();
+  c.fillStyle = '#c48a55'; c.beginPath(); c.ellipse(1, 4, 9, 4, 0, 0, 6.283); c.fill();
+  c.fillStyle = '#f3e6d0'; c.beginPath(); c.arc(-15, -3, 3, 0, 6.283); c.fill();
+  c.fillStyle = '#9a6234'; c.beginPath(); c.ellipse(13, -8, 6, 8, .5, 0, 6.283); c.fill();
+  c.beginPath(); c.ellipse(19, -14, 8, 6, .2, 0, 6.283); c.fill();
+  c.strokeStyle = '#e2c59c'; c.lineWidth = 2.2;
+  c.beginPath(); c.moveTo(16, -19); c.lineTo(12, -28); c.lineTo(8, -31); c.moveTo(13, -26); c.lineTo(17, -31); c.moveTo(20, -19); c.lineTo(22, -28); c.lineTo(26, -31); c.stroke();
+  c.fillStyle = '#1b120c'; c.beginPath(); c.arc(21, -16, 1.6, 0, 6.283); c.fill();
+  c.shadowColor = '#ff3b3b'; c.shadowBlur = 12; c.fillStyle = '#ff3030'; c.beginPath(); c.arc(27, -12, 3.6, 0, 6.283); c.fill(); c.shadowBlur = 0;
+  c.restore();
+}
+function brickPat(c) {
+  if (c._brick) return c._brick;
+  const o = document.createElement('canvas'); o.width = 24; o.height = 16; const x = o.getContext('2d');
+  x.fillStyle = '#9a3f30'; x.fillRect(0, 0, 24, 16); x.fillStyle = '#6f2a20';
+  x.fillRect(0, 7, 24, 2); x.fillRect(0, 15, 24, 1); x.fillRect(11, 0, 2, 7); x.fillRect(0, 9, 1, 6); x.fillRect(23, 9, 1, 6);
+  return (c._brick = c.createPattern(o, 'repeat'));
+}
+function sack(c, x, y) {
+  c.fillStyle = '#a8743f'; c.beginPath(); c.moveTo(x - 38, y - 22); c.quadraticCurveTo(x - 48, y + 20, x - 22, y + 26); c.lineTo(x + 22, y + 26); c.quadraticCurveTo(x + 48, y + 20, x + 38, y - 22); c.closePath(); c.fill();
+  c.fillStyle = '#5b3a1d'; c.beginPath(); c.ellipse(x, y - 22, 38, 9, 0, 0, 6.283); c.fill(); c.strokeStyle = '#e0b277'; c.lineWidth = 3; c.stroke();
+  c.fillStyle = '#8a5a2c'; c.fillRect(x + 8, y + 2, 13, 11);
+  c.strokeStyle = '#d22f3c'; c.lineWidth = 4; c.beginPath(); c.moveTo(x - 37, y - 12); c.quadraticCurveTo(x, y - 4, x + 37, y - 12); c.stroke();
+}
+function floatTxt(parent, t, good) { const s = document.createElement('span'); s.className = 'fl' + (good ? '' : ' bad'); s.textContent = t; parent.appendChild(s); setTimeout(() => s.remove(), 750); }
+
+/* ---------- jocurile ---------- */
+function playPong(host, done) {
+  const W = 360, H = 480, K = mkCanvas(host, W, H), c = K.ctx, stars = mkStars(W, H, 40);
+  K.bar.innerHTML = `<span>Tu: <b class="ps">0</b></span><span>Primul la 3</span><span>${ME}: <b class="cs">0</b></span>`;
+  const P = { x: W / 2, w: 86, y: H - 36 }, B = { x: W / 2, w: 86, y: 36 }, b = { x: W / 2, y: H / 2, vx: 0, vy: 0, r: 9 };
+  let sp = 0, cp = 0, serve = 1.2, down = true, speed = 250, tx = W / 2, aim = 0, over = false, keys = {};
+  const BOT = 215;
+  const mv = e => { tx = K.pos(e)[0]; };
+  K.cv.addEventListener('pointerdown', mv); K.cv.addEventListener('pointermove', mv);
+  const kd = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { keys[e.key] = 1; e.preventDefault(); } };
+  const ku = e => { keys[e.key] = 0; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  function hit(p, dir) { const rel = clamp((b.x - p.x) / (p.w / 2), -1, 1); speed = Math.min(540, speed * 1.07); const a = rel * 1.05; b.vx = speed * Math.sin(a); b.vy = dir * speed * Math.cos(a); }
+  function point(pl) {
+    if (pl) { sp++; say(pick(['Hei! Asta nu se pune!', 'Cum ai făcut asta?!', 'Noroc chior! 😤']), 'shocked'); }
+    else { cp++; say(pick(['Hehe! 😎', 'Prea ușor.', 'Gooool! ⚽']), 'smug'); }
+    K.bar.querySelector('.ps').textContent = sp; K.bar.querySelector('.cs').textContent = cp;
+    b.x = W / 2; b.y = H / 2; b.vx = b.vy = 0; serve = 1; down = !pl; speed = 250;
+    if (sp >= 3 || cp >= 3) { over = true; setTimeout(() => done({ out: sp > cp ? 'win' : 'lose', text: `Scor final: ${sp} – ${cp}.` }), 1200); }
+  }
+  const stop = loop(dt => {
+    if (!over) {
+      if (keys.ArrowLeft) tx = P.x - 40; if (keys.ArrowRight) tx = P.x + 40;
+      P.x += clamp(tx - P.x, -1000 * dt, 1000 * dt); P.x = clamp(P.x, P.w / 2, W - P.w / 2);
+      if (serve > 0) { serve -= dt; if (serve <= 0) { const a = rnd(-.35, .35); b.vx = speed * Math.sin(a); b.vy = (down ? 1 : -1) * speed * Math.cos(a); } }
+      const bt = b.vy < 0 ? b.x + aim : W / 2;
+      B.x += clamp(bt - B.x, -BOT * dt, BOT * dt); B.x = clamp(B.x, B.w / 2, W - B.w / 2);
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx); }
+      if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx); }
+      if (b.vy > 0 && b.y + b.r >= P.y - 7 && b.y < P.y + 7 && Math.abs(b.x - P.x) <= P.w / 2 + b.r) { b.y = P.y - 7 - b.r; hit(P, -1); aim = rnd(-36, 36); }
+      if (b.vy < 0 && b.y - b.r <= B.y + 7 && b.y > B.y - 7 && Math.abs(b.x - B.x) <= B.w / 2 + b.r) { b.y = B.y + 7 + b.r; hit(B, 1); }
+      if (b.y < -30) point(true); else if (b.y > H + 30) point(false);
+    }
+    sky(c, W, H, stars);
+    c.strokeStyle = '#ffffff33'; c.setLineDash([10, 10]); c.lineWidth = 2; c.beginPath(); c.moveTo(0, H / 2); c.lineTo(W, H / 2); c.stroke(); c.setLineDash([]);
+    txt(c, cp, W / 2, H / 2 - 64, 72, '#ffffff1f'); txt(c, sp, W / 2, H / 2 + 64, 72, '#ffffff1f');
+    txt(c, ME, W / 2, 14, 14, '#ffffff99', 'system-ui, sans-serif'); txt(c, 'Tu', W / 2, H - 12, 14, '#ffffff99', 'system-ui, sans-serif');
+    cane(c, B.x - B.w / 2, B.y - 7, B.w, 14); cane(c, P.x - P.w / 2, P.y - 7, P.w, 14);
+    snowball(c, b.x, b.y, b.r);
+    if (serve > 0 && !over) txt(c, 'Pregătește-te…', W / 2, H / 2 + (down ? 28 : -28), 17, '#ffffffbb', 'system-ui, sans-serif');
+    if (over) banner(c, W, H, sp > cp ? 'Ai câștigat!' : ME + ' câștigă!');
+  });
+  return () => { stop(); K.off(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
+}
+
+function playSnake(host, done) {
+  const C = 12, RW = 16, S = 30, W = C * S, H = RW * S, K = mkCanvas(host, W, H), c = K.ctx;
+  K.bar.innerHTML = `<span>Cadouri: <b class="sc">0</b></span><span>Recordul lui ${ME}: <b>${R.snake}</b></span>`;
+  let sn = [{ x: 6, y: 9 }, { x: 6, y: 10 }, { x: 6, y: 11 }], dir = { x: 0, y: -1 }, face = 1, q = [], food, score = 0, started = false, acc = 0, step = .18, over = false, msg = '', t = 0;
+  const cols = ['#d22f3c', '#1e8a54', '#3f7bd6', '#b84fc0', '#e08a1e'];
+  function place() { let p; do { p = { x: Math.floor(Math.random() * C), y: Math.floor(Math.random() * RW) }; } while (sn.some(s => s.x === p.x && s.y === p.y)); food = p; }
+  place();
+  function turn(dx, dy) {
+    if (over) return; started = true;
+    const last = q.length ? q[q.length - 1] : dir;
+    if ((last.x === -dx && last.y === -dy) || (last.x === dx && last.y === dy)) return;
+    if (q.length < 3) q.push({ x: dx, y: dy });
+  }
+  let sx = 0, sy = 0, dn = false;
+  const pd = e => { dn = true; [sx, sy] = K.pos(e); started = true; try { K.cv.setPointerCapture(e.pointerId); } catch (_) { } };
+  const pm = e => { if (!dn) return; const [x, y] = K.pos(e), dx = x - sx, dy = y - sy; if (Math.hypot(dx, dy) < 18) return; if (Math.abs(dx) > Math.abs(dy)) turn(Math.sign(dx), 0); else turn(0, Math.sign(dy)); sx = x; sy = y; };
+  const pu = () => { dn = false; };
+  K.cv.addEventListener('pointerdown', pd); K.cv.addEventListener('pointermove', pm); K.cv.addEventListener('pointerup', pu); K.cv.addEventListener('pointercancel', pu);
+  const kd = e => { const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0], w: [0, -1], s: [0, 1], a: [-1, 0], d: [1, 0] }[e.key]; if (m) { e.preventDefault(); turn(m[0], m[1]); } };
+  addEventListener('keydown', kd);
+  function end(out, text) { over = true; msg = out === 'win' ? 'Ai câștigat!' : out === 'tie' ? 'Egalitate!' : 'Bum!'; setTimeout(() => done({ out, text }), 1200); }
+  function tick() {
+    if (q.length) dir = q.shift();
+    const h = { x: (sn[0].x + dir.x + C) % C, y: (sn[0].y + dir.y + RW) % RW };
+    const eat = h.x === food.x && h.y === food.y;
+    const body = eat ? sn : sn.slice(0, -1);
+    if (body.some(s => s.x === h.x && s.y === h.y)) {
+      const out = score === R.snake ? 'tie' : 'lose';
+      if (out === 'lose') say('Te-ai încurcat în propriile cadouri! 😂', 'smug');
+      end(out, `Ai strâns ${score} cadouri. Recordul lui ${ME}: ${R.snake}.`); return;
+    }
+    sn.unshift(h);
+    if (eat) {
+      score++; K.bar.querySelector('.sc').textContent = score; step = Math.max(.11, step - .006);
+      if (score > R.snake) { say('Ce?! Mi-ai bătut recordul! 😱', 'shocked'); end('win', `Ai strâns ${score} cadouri. ${ME} avea doar ${R.snake}!`); return; }
+      if (score === R.snake) say('Egal cu recordul meu… încă unul și pierd! 😬', 'shocked');
+      place();
+    } else sn.pop();
+  }
+  const stop = loop(dt => {
+    t += dt;
+    if (started && !over) { acc += dt; while (acc >= step && !over) { acc -= step; tick(); } }
+    for (let y = 0; y < RW; y++) for (let x = 0; x < C; x++) { c.fillStyle = (x + y) % 2 ? '#132a55' : '#16305f'; c.fillRect(x * S, y * S, S, S); }
+    present(c, food.x * S + S / 2, food.y * S + S / 2, S * .74 * (1 + Math.sin(t * 6) * .06), '#f5c542', '#d22f3c');
+    for (let i = sn.length - 1; i > 0; i--) present(c, sn[i].x * S + S / 2, sn[i].y * S + S / 2, S * .7, cols[i % cols.length], '#f5c542');
+    if (dir.x) face = dir.x;
+    sleigh(c, sn[0].x * S + S / 2, sn[0].y * S + S / 2, S, face);
+    if (!started) { c.fillStyle = '#000a'; c.fillRect(0, H / 2 - 46, W, 92); txt(c, 'Glisează ca să pornești', W / 2, H / 2 - 10, 26, '#fff'); txt(c, 'sau folosește săgețile', W / 2, H / 2 + 22, 15, '#ffffffaa', 'system-ui, sans-serif'); }
+    if (over) banner(c, W, H, msg);
+  });
+  return () => { stop(); K.off(); removeEventListener('keydown', kd); };
+}
+
+function playFlappy(host, done) {
+  const W = 360, H = 480, K = mkCanvas(host, W, H), c = K.ctx, stars = mkStars(W, H * .6, 50);
+  K.bar.innerHTML = `<span>Coșuri: <b class="fs">0</b></span><span>Recordul lui ${ME}: <b>${R.flappy}</b></span>`;
+  const GY = H - 34, GAP = 172, PW = 58, SP = 135;
+  let d = { x: 96, y: 210, vy: 0 }, pipes = [], spawn = .4, score = 0, started = false, over = false, t = 0, flapT = 0, msg = '', hx = 0;
+  const flap = e => {
+    if (e.type === 'keydown') { if (![' ', 'ArrowUp', 'w'].includes(e.key)) return; e.preventDefault(); }
+    if (over) return; started = true; d.vy = -318; flapT = .18;
+  };
+  K.cv.addEventListener('pointerdown', flap); addEventListener('keydown', flap);
+  function end(out, text) { over = true; msg = out === 'win' ? 'Ai câștigat!' : out === 'tie' ? 'Egalitate!' : 'Bum! Coș!'; setTimeout(() => done({ out, text }), 1200); }
+  function hitRect(cx, cy, r, x, y, w, h) { const nx = clamp(cx, x, x + w), ny = clamp(cy, y, y + h); return (cx - nx) ** 2 + (cy - ny) ** 2 < r * r; }
+  const stop = loop(dt => {
+    t += dt;
+    if (!over) {
+      if (!started) d.y = 210 + Math.sin(t * 3) * 8;
+      else {
+        d.vy += 960 * dt; d.y += d.vy * dt; if (d.y < 14) { d.y = 14; d.vy = 0; }
+        spawn -= dt; if (spawn <= 0) { spawn = 1.55; pipes.push({ x: W + 8, g: rnd(130, GY - 120), p: false }); }
+        for (const p of pipes) {
+          p.x -= SP * dt;
+          if (!p.p && p.x + PW < d.x - 14 && !over) {
+            p.p = true; score++; K.bar.querySelector('.fs').textContent = score;
+            if (score > R.flappy) { say('NU! Rudolf al tău zboară mai bine ca al meu! 😱', 'shocked'); end('win', `Ai trecut de ${score} coșuri. ${ME}: ${R.flappy}.`); }
+            else if (score === R.flappy) say('Ești la egalitate cu mine… atenție! 😬', 'shocked');
+          }
+        }
+        pipes = pipes.filter(p => p.x > -PW - 10);
+        const cx = d.x + 4, cy = d.y - 2, r = 13;
+        const crash = d.y + 12 >= GY || pipes.some(p => hitRect(cx, cy, r, p.x, -10, PW, p.g - GAP / 2 + 10) || hitRect(cx, cy, r, p.x, p.g + GAP / 2, PW, GY - (p.g + GAP / 2)));
+        if (crash && !over) {
+          const out = score > R.flappy ? 'win' : score === R.flappy ? 'tie' : 'lose';
+          if (out === 'lose') say('Hehe, coșul a câștigat. 😎', 'smug');
+          end(out, `Ai trecut de ${score} coșuri. Recordul lui ${ME}: ${R.flappy}.`);
+        }
+      }
+      hx += (started ? SP : 40) * dt * .3;
+    }
+    flapT = Math.max(0, flapT - dt);
+    sky(c, W, H, stars);
+    c.save(); c.shadowColor = '#fff6d5'; c.shadowBlur = 24; c.fillStyle = '#fff6d5'; c.beginPath(); c.arc(W - 62, 62, 22, 0, 6.283); c.fill(); c.restore();
+    c.fillStyle = '#1a3566'; c.beginPath(); c.moveTo(0, GY);
+    for (let x = 0; x <= W; x += 10) c.lineTo(x, GY - 46 - 20 * Math.sin((x + hx) * .02));
+    c.lineTo(W, GY); c.fill();
+    for (const p of pipes) {
+      const top = p.g - GAP / 2, bot = p.g + GAP / 2;
+      c.save(); c.translate(p.x, 0); c.fillStyle = brickPat(c);
+      c.fillRect(0, 0, PW, top); c.fillRect(0, bot, PW, GY - bot);
+      c.fillStyle = '#0000002a'; c.fillRect(PW - 12, 0, 12, top); c.fillRect(PW - 12, bot, 12, GY - bot);
+      c.fillStyle = '#7b3226'; c.fillRect(-5, top - 14, PW + 10, 14); c.fillRect(-5, bot, PW + 10, 14);
+      c.fillStyle = '#eef4ff'; rr(c, -7, bot - 6, PW + 14, 9, 5); c.fill();
+      c.fillStyle = '#dcebff'; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-2 + i * 13, top); c.lineTo(4 + i * 13, top); c.lineTo(1 + i * 13, top + 9 + (i % 2) * 5); c.fill(); }
+      c.restore();
+    }
+    c.fillStyle = '#e9f1ff'; c.fillRect(0, GY, W, H - GY); c.fillStyle = '#c9d8f2'; c.fillRect(0, GY, W, 4);
+    deer(c, d.x, d.y, started ? clamp(d.vy / 700, -.45, .7) : 0, flapT > 0);
+    txt(c, score, W / 2, 46, 46, '#ffffffdd');
+    if (!started && !over) { c.fillStyle = '#000a'; c.fillRect(0, H / 2 + 20, W, 70); txt(c, 'Atinge ca să zbori', W / 2, H / 2 + 55, 26, '#fff'); }
+    if (over) banner(c, W, H, msg);
+  });
+  return () => { stop(); K.off(); removeEventListener('keydown', flap); };
+}
+
+function playCatch(host, done) {
+  const W = 360, H = 480, K = mkCanvas(host, W, H), c = K.ctx, stars = mkStars(W, H * .6, 40);
+  K.bar.innerHTML = `<span>Puncte: <b class="cs">0</b></span><span>Timp: <b class="ct">30</b></span><span>${ME}: <b>${R.prinde}</b></span>`;
+  const csEl = K.bar.querySelector('.cs'), ctEl = K.bar.querySelector('.ct');
+  let s = { x: W / 2, y: H - 52 }, tx = W / 2, items = [], fl = [], T = 30, pre = 1.4, score = 0, spawn = 0, over = false, msg = '', keys = {}, lastSec = 30;
+  const mv = e => { tx = K.pos(e)[0]; };
+  K.cv.addEventListener('pointerdown', mv); K.cv.addEventListener('pointermove', mv);
+  const kd = e => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { keys[e.key] = 1; e.preventDefault(); } };
+  const ku = e => { keys[e.key] = 0; };
+  addEventListener('keydown', kd); addEventListener('keyup', ku);
+  const stop = loop(dt => {
+    if (keys.ArrowLeft) tx = s.x - 50; if (keys.ArrowRight) tx = s.x + 50;
+    if (!over) { s.x += clamp(tx - s.x, -1100 * dt, 1100 * dt); s.x = clamp(s.x, 40, W - 40); }
+    if (pre > 0) pre -= dt;
+    else if (!over) {
+      T -= dt; const sec = Math.max(0, Math.ceil(T)); if (sec !== lastSec) { lastSec = sec; ctEl.textContent = sec; }
+      spawn -= dt;
+      if (spawn <= 0) {
+        spawn = Math.max(.36, .6 - (30 - T) * .008); const r = Math.random();
+        items.push({ k: r < .12 ? 'star' : r < .36 ? 'coal' : 'gift', x: rnd(22, W - 22), y: -20, v: rnd(150, 210) + (30 - T) * 4, a: rnd(0, 6), va: rnd(-2, 2), col: pick(['#d22f3c', '#1e8a54', '#3f7bd6', '#b84fc0']) });
+      }
+      for (const it of items) {
+        it.y += it.v * dt; it.a += it.va * dt;
+        if (!it.done && it.y >= s.y - 32 && it.y <= s.y - 4 && Math.abs(it.x - s.x) < 40) {
+          it.done = true; const pts = it.k === 'gift' ? 1 : it.k === 'star' ? 3 : -2;
+          score += pts; csEl.textContent = score;
+          fl.push({ x: it.x, y: s.y - 44, t: .8, s: (pts > 0 ? '+' : '−') + Math.abs(pts), col: pts > 0 ? '#7dffb5' : '#ff7a7a' });
+          if (it.k === 'coal') say(pick(['Cărbune! Hehe. 😏', 'Ups, cărbune!', 'Ăla era cărbune, Moșule. 😂']), 'smug');
+        }
+      }
+      items = items.filter(it => !it.done && it.y < H + 30);
+      if (T <= 0) {
+        over = true; const out = score > R.prinde ? 'win' : score === R.prinde ? 'tie' : 'lose';
+        msg = out === 'win' ? 'Ai câștigat!' : out === 'tie' ? 'Egalitate!' : 'Timpul a expirat!';
+        setTimeout(() => done({ out, text: `Ai făcut ${score} puncte. ${ME}: ${R.prinde}.` }), 1200);
+      }
+    }
+    fl.forEach(f => { f.t -= dt; f.y -= 40 * dt; }); fl = fl.filter(f => f.t > 0);
+    sky(c, W, H, stars);
+    c.fillStyle = '#e9f1ff'; c.fillRect(0, H - 24, W, 24);
+    for (const it of items) {
+      c.save(); c.translate(it.x, it.y); c.rotate(it.k === 'gift' ? Math.sin(it.a) * .3 : it.a);
+      if (it.k === 'gift') present(c, 0, 0, 28, it.col, '#f5c542'); else if (it.k === 'star') star(c, 0, 0, 16, '#f5c542'); else coal(c, 0, 0, 13);
+      c.restore();
+    }
+    sack(c, s.x, s.y);
+    for (const f of fl) { c.globalAlpha = Math.max(0, f.t / .8); txt(c, f.s, f.x, f.y, 26, f.col); c.globalAlpha = 1; }
+    if (pre > 0) { c.fillStyle = '#000a'; c.fillRect(0, H / 2 - 40, W, 80); txt(c, 'Pregătește sacul…', W / 2, H / 2, 28, '#fff'); }
+    if (over) banner(c, W, H, msg);
+  });
+  return () => { stop(); K.off(); removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
+}
+
+function playMemory(host, done) {
+  const faces = ['🎄', '⛄', '🎁', '🔔', '⭐', '🧦'];
+  const deck = shuffle([...faces, ...faces]);
+  let T = R.memorie, first = null, lock = false, found = 0, over = false, tm = null;
+  host.innerHTML = `<div class="gbar"><span>Perechi: <b class="mf">0</b>/6</span><span>Timp: <b class="mt">${T}</b> s</span></div>
+    <div class="mem">${deck.map((f, i) => `<button class="mc" type="button" data-i="${i}" aria-label="Carte ${i + 1}"><span class="in"><span class="bk"></span><span class="fr">${f}</span></span></button>`).join('')}</div>`;
+  const mt = host.querySelector('.mt'), mf = host.querySelector('.mf');
+  function end(win) {
+    over = true; clearInterval(tm);
+    if (win) say('Ce memorie de elefant! 🐘', 'shocked'); else say('Timpul a expirat! Hehe. ⏰', 'smug');
+    setTimeout(() => done({ out: win ? 'win' : 'lose', text: win ? `Ai găsit toate perechile cu ${T} secunde rămase. ${ME} a avut nevoie de ${R.memorie} secunde.` : `Timpul a expirat. Ai găsit ${found} din 6 perechi.` }), 1100);
+  }
+  host.querySelector('.mem').addEventListener('click', e => {
+    const btn = e.target.closest('.mc');
+    if (!btn || lock || over || btn.classList.contains('up')) return;
+    if (!tm) tm = setInterval(() => { T--; mt.textContent = T; if (T <= 0) end(false); }, 1000);
+    btn.classList.add('up');
+    if (!first) { first = btn; return; }
+    if (deck[first.dataset.i] === deck[btn.dataset.i]) {
+      first.classList.add('ok'); btn.classList.add('ok'); first = null; found++; mf.textContent = found;
+      if (found === 6) end(true);
+    } else {
+      lock = true; const a = first; first = null;
+      setTimeout(() => { a.classList.remove('up'); btn.classList.remove('up'); lock = false; }, 750);
+    }
+  });
+  return () => { over = true; clearInterval(tm); };
+}
+
+function playWhack(host, done) {
+  let T = 30, score = 0, over = false, spT = null;
+  host.innerHTML = `<div class="gbar"><span>Puncte: <b class="ws">0</b></span><span>Timp: <b class="wt">30</b></span><span>${ME}: <b>${R.spiridusi}</b></span></div>
+    <div class="whack">${Array.from({ length: 9 }, (_, i) => `<div class="hole"><button class="pop" type="button" tabindex="-1" aria-label="Coșul ${i + 1}"></button><div class="chim"></div></div>`).join('')}</div>`;
+  const pops = [...host.querySelectorAll('.pop')], st = pops.map(() => ({ on: false, k: '', h: null }));
+  const wsEl = host.querySelector('.ws'), wtEl = host.querySelector('.wt');
+  function hide(i) { st[i].on = false; clearTimeout(st[i].h); pops[i].classList.remove('up'); }
+  function show(i) {
+    const s = st[i]; s.on = true; s.k = Math.random() < .18 ? 'mos' : 'elf';
+    pops[i].textContent = s.k === 'mos' ? '🎅' : '🧝'; pops[i].classList.add('up');
+    s.h = setTimeout(() => hide(i), Math.max(560, 1050 - (30 - T) * 14));
+  }
+  function spawn() {
+    if (over) return;
+    const n = T < 20 && Math.random() < .3 ? 2 : 1;
+    for (let k = 0; k < n; k++) { const free = st.map((s, i) => s.on ? -1 : i).filter(i => i >= 0); if (free.length) show(pick(free)); }
+    spT = setTimeout(spawn, Math.max(380, 760 - (30 - T) * 12) + rnd(0, 250));
+  }
+  pops.forEach((p, i) => p.addEventListener('pointerdown', e => {
+    e.preventDefault(); const s = st[i]; if (!s.on || over) return;
+    const pts = s.k === 'mos' ? -2 : 1; score += pts; wsEl.textContent = score;
+    p.textContent = pts > 0 ? '💥' : '😠'; floatTxt(p.parentNode, pts > 0 ? '+1' : '−2', pts > 0);
+    if (pts < 0) say(pick(['Hei! Nu-l lovi pe Moș! 😂', 'L-ai lovit pe Moș! −2!']), 'shocked');
+    s.on = false; clearTimeout(s.h); s.h = setTimeout(() => hide(i), 220);
+  }));
+  const tm = setInterval(() => { T--; wtEl.textContent = T; if (T <= 0) end(); }, 1000);
+  spawn();
+  function end() {
+    over = true; clearInterval(tm); clearTimeout(spT); st.forEach((s, i) => hide(i));
+    const out = score > R.spiridusi ? 'win' : score === R.spiridusi ? 'tie' : 'lose';
+    setTimeout(() => done({ out, text: `Ai făcut ${score} puncte. ${ME}: ${R.spiridusi}.` }), 900);
+  }
+  return () => { over = true; clearInterval(tm); clearTimeout(spT); st.forEach(s => clearTimeout(s.h)); };
+}
+
+function playReaction(host, done) {
+  let tries = [], state = 'idle', t0 = 0, timer = null, over = false;
+  host.innerHTML = `<div class="gbar"><span>Încercarea <b class="rn">1</b>/3</span><span>Cea mai bună: <b class="rb">–</b></span></div>
+    <button class="react" type="button"><svg class="rstar" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 6L62 38H96L68 58L79 92L50 72L21 92L32 58L4 38H38Z"/></svg><span class="rm">Atinge ca să începi</span></button>`;
+  const rz = host.querySelector('.react'), rm = host.querySelector('.rm'), rn = host.querySelector('.rn'), rb = host.querySelector('.rb');
+  function press(e) {
+    if (e) e.preventDefault();
+    if (over) return;
+    if (state === 'idle') {
+      state = 'wait'; rz.className = 'react'; rm.textContent = 'Așteaptă să se aprindă…';
+      timer = setTimeout(() => { state = 'go'; rz.className = 'react go'; rm.textContent = 'ACUM!'; t0 = performance.now(); }, rnd(1200, 3500));
+    } else if (state === 'wait') {
+      clearTimeout(timer); state = 'idle'; rz.className = 'react early'; rm.textContent = 'Prea devreme! 😅 Atinge ca să reîncerci.';
+      say('Hehe, prea grăbit!', 'smug');
+    } else if (state === 'go') {
+      const ms = Math.round(performance.now() - t0); tries.push(ms);
+      const best = Math.min(...tries); rb.textContent = best + ' ms';
+      rz.className = 'react';
+      if (tries.length >= 3) {
+        over = true; rm.textContent = `${ms} ms!`;
+        const out = best < R.reactie ? 'win' : best === R.reactie ? 'tie' : 'lose';
+        say(out === 'win' ? 'Reflexe de pisică?! 😱' : 'Prea încet, Moșule. ⚡', out === 'win' ? 'shocked' : 'smug');
+        setTimeout(() => done({ out, text: `Cel mai bun timp al tău: ${best} ms. ${ME}: ${R.reactie} ms.` }), 1100);
+      } else { state = 'idle'; rn.textContent = tries.length + 1; rm.textContent = `${ms} ms! Atinge pentru următoarea.`; }
+    }
+  }
+  rz.addEventListener('pointerdown', press);
+  const kd = e => { if (e.key === ' ' || e.key === 'Enter') press(e); };
+  addEventListener('keydown', kd);
+  return () => { over = true; clearTimeout(timer); removeEventListener('keydown', kd); };
+}
+
+function playFate(host, done) {
+  const OPT = { b: ['❄️', 'Bulgăre'], c: ['🎁', 'Cadou'], r: ['🦌', 'Ren'] };
+  const BEATS = { b: 'c', c: 'r', r: 'b' };
+  const WHY = { bc: 'Bulgărele udă cadoul.', cr: 'Renul se oprește să desfacă cadoul.', rb: 'Renul calcă bulgărele.' };
+  let busy = false, over = false;
+  host.innerHTML = `<div class="fate">
+    <p class="rules">❄️ bate 🎁 · 🎁 bate 🦌 · 🦌 bate ❄️</p>
+    <div class="duel"><div><div class="hand fy">❔</div><small>Tu</small></div><span class="vs">vs</span><div><div class="hand fc">❔</div><small>${ME}</small></div></div>
+    <div class="fopts">${Object.entries(OPT).map(([k, o]) => `<button class="btn ghost fo" type="button" data-k="${k}">${o[0]}<small>${o[1]}</small></button>`).join('')}</div>
+    <p class="fmsg">Alege!</p></div>`;
+  const fy = host.querySelector('.fy'), fc = host.querySelector('.fc'), msg = host.querySelector('.fmsg'), btns = [...host.querySelectorAll('.fo')];
+  host.querySelector('.fopts').addEventListener('click', async e => {
+    const b = e.target.closest('.fo'); if (!b || busy || over) return;
+    busy = true; btns.forEach(x => x.disabled = true);
+    const me = b.dataset.k; fy.textContent = OPT[me][0];
+    fc.classList.add('jig'); const keys = Object.keys(OPT);
+    for (const n of ['3…', '2…', '1…']) {
+      msg.textContent = n; fc.textContent = OPT[pick(keys)][0]; setPose(pick(['think', 'point', 'shrug']));
+      await sleep(RM ? 120 : 420);
+      if (over) return;
+    }
+    fc.classList.remove('jig');
+    const cr = pick(keys); fc.textContent = OPT[cr][0];
+    if (cr === me) { msg.textContent = 'Egal! Încă o dată.'; say('Egal! Soarta nu s-a hotărât încă…', 'think'); busy = false; btns.forEach(x => x.disabled = false); return; }
+    over = true;
+    const win = BEATS[me] === cr, why = win ? WHY[me + cr] : WHY[cr + me];
+    msg.textContent = why + (win ? ' Ai câștigat!' : ` ${ME} câștigă!`);
+    say(win ? 'Soarta e de partea ta… 😩' : 'Soarta a vorbit! 😎', win ? 'sad' : 'cheer');
+    setTimeout(() => done({ out: win ? 'win' : 'lose', text: why }), 1500);
+  });
+  return () => { over = true; };
+}
+
+const G = {
+  pong: { name: 'Pong cu bulgări', icon: '🏓', short: 'Primul la 3 goluri', how: 'Trage paleta cu degetul. Nu lăsa bulgărele să treacă de tine. Primul care dă 3 goluri câștigă.', pose: 'point', line: 'Pong! Eu sunt sus, tu ești jos. Să vedem reflexele! 🏓', play: playPong },
+  snake: { name: 'Sania lui Moș Crăciun', icon: '🛷', short: 'Strânge cadouri', how: 'Glisează ca să schimbi direcția saniei. Strânge cadourile, dar nu te lovi de propriul șir de cadouri.', rec: () => `${R.snake} cadouri`, pose: 'smug', line: () => `Recordul meu e ${R.snake} cadouri. Bate-l dacă poți! 😏`, play: playSnake },
+  flappy: { name: 'Rudolf zboară', icon: '🦌', short: 'Zboară printre coșuri', how: 'Atinge ecranul ca Rudolf să zboare. Treci printre coșuri fără să te lovești.', rec: () => `${R.flappy} coșuri`, pose: 'smug', line: () => `Rudolf al meu a trecut de ${R.flappy} coșuri. Al tău? 🦌`, play: playFlappy },
+  prinde: { name: 'Prinde cadourile', icon: '🎁', short: '30 de secunde', how: 'Mută sacul cu degetul. Cadou = +1, stea = +3, cărbune = −2. Ai 30 de secunde.', rec: () => `${R.prinde} puncte`, pose: 'point', line: 'Prinde cadourile și ferește-te de cărbune! 🎁', play: playCatch },
+  memorie: { name: 'Perechi de globuri', icon: '🎄', short: 'Găsește perechile', how: 'Întoarce cărțile și găsește toate cele 6 perechi înainte să expire timpul. Timpul pornește la prima carte.', rec: () => `${R.memorie} secunde`, pose: 'think', line: 'Memoria de Moș e celebră. Hai să vedem! 🧠', play: playMemory },
+  spiridusi: { name: 'Spiridușii obraznici', icon: '🧝', short: '30 de secunde', how: 'Atinge spiridușii care ies din coșuri: +1. Dar nu-l atinge pe Moș Crăciun: −2! Ai 30 de secunde.', rec: () => `${R.spiridusi} puncte`, pose: 'point', line: 'Spiridușii mi-au furat cadourile. Prinde-i! Dar nu-l lovi pe Moș. 😂', play: playWhack },
+  reactie: { name: 'Steaua din vârf', icon: '⭐', short: 'Reflexe', how: 'Atinge steaua imediat ce se aprinde. Ai 3 încercări și contează cea mai bună.', rec: () => `${R.reactie} ms`, pose: 'smug', line: () => `Am reacționat în ${R.reactie} ms. Ești mai rapid? ⚡`, play: playReaction },
+  soarta: { name: 'Runda Sorții', icon: '🎲', short: 'Doar dacă e 2–2', how: `Bulgăre, cadou sau ren? Alegi tu, alege și ${ME}. Soarta decide.`, pose: 'think', line: '2–2! Acum decide soarta. 🎲', play: playFate }
+};
+
+/* ---------- ecranele ---------- */
+const stage = $('#stage'), hud = $('#hud');
+const S = { who: null, name: '', games: [], i: 0, p: 0, c: 0, res: [] };
+let cleanup = null, runTok = 0;
+function show(html) { runTok++; if (cleanup) { cleanup(); cleanup = null; } stage.innerHTML = html; scrollTo(0, 0); }
+function updHud() {
+  $('#hn').textContent = '🎅 ' + S.name; $('#hme').textContent = ME; $('#hp').textContent = S.p; $('#hc').textContent = S.c;
+  $('#pips').innerHTML = Array.from({ length: 5 }, (_, k) => `<i class="${S.res[k] || ''}"></i>`).join('');
+}
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+const matches = (words, list) => words.some(w => list.some(a => w === a || (a.length >= 4 && w.startsWith(a))));
+const lineOf = g => typeof g.line === 'function' ? g.line() : g.line;
+
+function scrLetter() {
+  hud.hidden = true;
+  show(`<h1 class="t1">Scrisoare către Moș Crăciun</h1>
+  <article class="paper">
+    <div class="stampx" aria-hidden="true">🎄<small>Polul Nord</small></div>
+    <p class="greet">Dragă Moș Crăciun,</p>
+    <p>Anul ăsta am fost cuminte. Ei bine… aproape mereu.</p>
+    <p>Problema e că anul ăsta nu știu exact ce să-mi doresc. Așa că m-am gândit să las soarta să decidă.</p>
+    <p>Și ce mod mai bun decât să ne jucăm câteva jocuri, tu contra mea?</p>
+    <p>Regulile sunt simple: 5 jocuri scurte. Primul care câștigă 3 jocuri câștigă tot.</p>
+    <p>Dacă câștig eu, îmi aleg eu cadoul. Dacă câștigi tu… primești un premiu special. 😏</p>
+    <p class="sign">Cu drag,<br>${ME}</p>
+  </article>
+  <div class="row"><button class="btn big" id="go" type="button">Accept provocarea! 🎅</button></div>`);
+  $('#go').onclick = scrName;
+  talk([['wave', `Salut! Eu sunt ${ME}. Mă rog, varianta mini. 👋`], ['point', 'Citește scrisoarea până jos, apoi apasă butonul.']]);
+}
+
+function scrName() {
+  show(`<h2 class="t2">Stai puțin…</h2>
+  <form class="card" id="f" autocomplete="off">
+    <label for="nm">Înainte să începem, trebuie să știu cu cine am de-a face. Care e numele tău adevărat?</label>
+    <input id="nm" maxlength="40" placeholder="Numele tău" autocapitalize="words" spellcheck="false" enterkeyhint="done">
+    <button class="btn" type="submit">Gata ✔</button>
+  </form>`);
+  say('Moșule… care e numele tău ADEVĂRAT? 🤔', 'think');
+  const f = $('#f');
+  f.onsubmit = e => { e.preventDefault(); identify($('#nm').value, f); };
+}
+
+async function identify(raw, form) {
+  const words = norm(raw);
+  if (!words.length) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); say('Hai, scrie ceva. 😄', 'smug'); return; }
+  if (matches(words, SANTA)) { form.classList.remove('shake'); void form.offsetWidth; form.classList.add('shake'); say('Frumos încercat. 😏 Numele ADEVĂRAT, te rog.', 'smug'); return; }
+  const who = matches(words, CONFIG.tata.alias) ? 'tata' : matches(words, CONFIG.mama.alias) ? 'mama' : 'mos';
+  const first = raw.trim().split(/\s+/)[0].slice(0, 20);
+  S.who = who;
+  S.name = who === 'mos' ? first.charAt(0).toUpperCase() + first.slice(1) : CONFIG[who].afisat;
+  S.games = [...CONFIG[who].jocuri, 'soarta']; S.i = 0; S.p = 0; S.c = 0; S.res = [];
+  show(`<div class="card center">
+    <div class="big-emoji">${who === 'mos' ? '🎅' : '🕵️'}</div>
+    <h2 class="t2">${who === 'mos' ? 'Un musafir misterios…' : 'Identitate confirmată!'}</h2>
+    <p class="muted">${who === 'mos' ? 'Numele nu e pe listă. Suspect.' : 'Moș Crăciun = ' + esc(S.name) + '. Știam eu.'}</p>
+    <div class="row"><button class="btn big" id="go" type="button" hidden>Să înceapă jocurile! ▶</button></div>
+  </div>`);
+  const go = $('#go'); go.onclick = scrMatch;
+  const lines = who === 'tata'
+    ? [['shocked', `Stai… ${CONFIG.tata.afisat.toUpperCase()}?!`], ['smug', 'Știam eu! Am bănuit de mult că tu ești Moșul.'], ['point', 'Ți-am pregătit jocuri speciale, doar pentru tine. Hai să vedem ce poți!']]
+    : who === 'mama'
+      ? [['shocked', `${CONFIG.mama.afisat.toUpperCase()}?! Mama e Moș Crăciun?!`], ['wave', 'Mereu am bănuit că tu faci toată treaba. 😄'], ['point', 'Ți-am pregătit jocuri speciale, doar pentru tine!']]
+      : [['think', `Hmm… ${S.name}? Nu ești nici ${CONFIG.tata.scurt}, nici ${CONFIG.mama.scurt}…`], ['shocked', 'Stai… ești chiar ADEVĂRATUL Moș Crăciun?! 🎅'], ['cheer', 'Ce onoare! Atunci joci setul pentru musafiri speciali.']];
+  setTimeout(() => { go.hidden = false; }, 2500);
+  await talk(lines);
+  go.hidden = false;
+}
+
+function scrMatch() {
+  hud.hidden = false; updHud();
+  const label = S.i === 0 ? 'Primul joc ▶' : S.i === 4 ? 'Runda Sorții ▶' : 'Următorul joc ▶';
+  show(`<h2 class="t2">Meciul cel mare</h2>
+  <p class="center muted">Primul care câștigă 3 jocuri ia tot.</p>
+  <ol class="glist">${S.games.map((g, k) => `<li class="${k < S.i ? 'done' : k === S.i ? 'now' : ''}"><span class="ge">${G[g].icon}</span><span><b>${G[g].name}</b><small>${k < S.i ? (S.res[k] === 'p' ? 'Câștigat de tine' : `Câștigat de ${ME}`) : G[g].short}</small></span></li>`).join('')}</ol>
+  <div class="row"><button class="btn big" id="go" type="button">${label}</button></div>`);
+  $('#go').onclick = scrGameIntro;
+  if (S.i === 0) say(`Primul care ajunge la 3 victorii câștigă. Nu te las să câștigi ușor, ${S.name}! 😤`, 'point');
+}
+
+function scrGameIntro() {
+  const id = S.games[S.i], g = G[id];
+  show(`<div class="gintro card">
+    <div class="gnum">Jocul ${S.i + 1} din 5</div>
+    <div class="gicon">${g.icon}</div>
+    <h2 class="t2">${g.name}</h2>
+    <p>${g.how}</p>
+    ${g.rec ? `<p class="rec">Recordul lui ${ME}: ${g.rec()}</p>` : ''}
+    <div class="row"><button class="btn big" id="go" type="button">Start! ▶</button></div>
+  </div>`);
+  say(lineOf(g), g.pose || 'point');
+  $('#go').onclick = () => runGame(id);
+}
+
+function runGame(id) {
+  show('<div class="gwrap" id="gw"></div>');
+  let fired = false; const tok = runTok;
+  cleanup = G[id].play($('#gw'), r => { if (!fired && tok === runTok) { fired = true; onResult(id, r); } });
+}
+
+const WIN_LINES = [['shocked', 'Ce?! Nu se poate!'], ['sad', 'Bine, bine… noroc de începător.'], ['shocked', 'Stai, cine te-a antrenat?!'], ['think', 'Hmm. Cred că ai trișat. Nu pot dovedi, dar cred.']];
+const LOSE_LINES = [['smug', 'Hehe. Antrenament, Moșule.'], ['cheer', 'Încă unul pentru mine! 🎉'], ['smug', 'Nu-i nimic, nu toată lumea are reflexe de gamer. 😎'], ['wave', 'Pa-pa, punctul tău! 👋']];
+
+function onResult(id, r) {
+  if (r.out === 'tie') {
+    show(`<div class="result card"><div class="big-emoji">🤝</div><h2 class="t2">Egalitate!</h2><p>${r.text}</p><p class="muted">Egalitatea nu se pune. Mai joci o dată.</p>
+      <div class="row"><button class="btn big" id="go" type="button">Încă o dată ▶</button></div></div>`);
+    say('Egalitate?! Asta nu se pune. Încă o dată! 😤', 'shocked');
+    $('#go').onclick = () => runGame(id);
+    return;
+  }
+  const won = r.out === 'win';
+  if (won) S.p++; else S.c++;
+  S.res.push(won ? 'p' : 'c'); S.i++; updHud();
+  const over = S.p === 3 || S.c === 3;
+  show(`<div class="result card ${won ? 'win' : ''}">
+    <div class="big-emoji">${won ? '🏆' : '😏'}</div>
+    <h2 class="t2">${won ? 'Ai câștigat runda!' : ME + ' câștigă runda!'}</h2>
+    <p>${r.text}</p>
+    <p class="score">${esc(S.name)} <b>${S.p}</b> : <b>${S.c}</b> ${ME}</p>
+    <div class="row"><button class="btn big" id="go" type="button">${over ? 'Vezi finalul ▶' : 'Mai departe ▶'}</button></div>
+  </div>`);
+  const l = pick(won ? WIN_LINES : LOSE_LINES); say(l[1], l[0]);
+  $('#go').onclick = over ? (S.p === 3 ? endParentWins : endCrisWins) : scrMatch;
+}
+
+function rematch() { S.i = 0; S.p = 0; S.c = 0; S.res = []; scrMatch(); }
+const giftList = () => CONFIG.cadouri.map(g => `<li>${esc(g.nume)} <small>(${esc(g.nota.toLowerCase())})</small></li>`).join('');
+
+function endCrisWins() {
+  hud.hidden = true;
+  show(`<h2 class="t1">${ME} a câștigat!</h2>
+  <article class="paper contract">
+    <h3>Contract oficial</h3>
+    <p class="sub">Polul Nord · Departamentul de Cadouri</p>
+    <p>Subsemnatul <b>Moș Crăciun</b>, cunoscut și sub numele de <b>${esc(S.name)}</b>, recunosc că am pierdut cinstit în fața lui <b>${ME}</b>, cu scorul <b>${S.p} – ${S.c}</b>.</p>
+    <p>Conform regulilor, ${ME} își alege singur cadoul:</p>
+    <ul>${giftList()}</ul>
+    <p class="fine">BMW-ul rămâne pe listă pentru anul viitor. Nu se acceptă contestații, revanșe sau „lasă că vedem”.</p>
+    <div class="sig"><canvas id="sig"></canvas><span id="sh">Semnează aici cu degetul ✍️</span></div>
+    <div class="stamp" id="stamp" hidden>APROBAT</div>
+  </article>
+  <div class="row"><button class="btn big" id="sb" type="button" disabled>Semnez</button></div>`);
+  talk([['cheer', 'AM CÂȘTIGAT! 🎉'], ['smug', 'Regulile sunt reguli, Moșule. Semnează contractul, te rog.']]);
+  const cv = $('#sig'), sb = $('#sb'), d = Math.min(2, devicePixelRatio || 1);
+  cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d;
+  const x = cv.getContext('2d'); x.scale(d, d); x.strokeStyle = '#1a2a6c'; x.lineWidth = 2.6; x.lineCap = 'round'; x.lineJoin = 'round';
+  let drawing = false, pts = 0, lx = 0, ly = 0;
+  const p = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointerdown', e => { drawing = true; [lx, ly] = p(e); $('#sh').hidden = true; try { cv.setPointerCapture(e.pointerId); } catch (_) { } });
+  cv.addEventListener('pointermove', e => { if (!drawing) return; const [nx, ny] = p(e); x.beginPath(); x.moveTo(lx, ly); x.lineTo(nx, ny); x.stroke(); lx = nx; ly = ny; if (++pts > 15) sb.disabled = false; });
+  const up = () => { drawing = false; }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+  sb.onclick = () => {
+    $('#stamp').hidden = false; confetti();
+    say(CONFIG[S.who].final, 'wave');
+    sb.outerHTML = '<button class="btn big ghost" id="rv" type="button">Revanșă? 😏</button>';
+    $('#rv').onclick = rematch;
+  };
+}
+
+const SL = [['BMW', 0, 22, '#15171c', '#f5c542'], ['Șosete', 22, 90, '#d22f3c', '#fff'], ['Ciocolată', 90, 158, '#1e8a54', '#fff'], ['O îmbrățișare', 158, 226, '#f5c542', '#3a2700'], ['Un fular', 226, 294, '#3f7bd6', '#fff'], ['O carte', 294, 360, '#b84fc0', '#fff']];
+function wheelSVG() {
+  const r = 100, P = a => { const t = a * Math.PI / 180; return `${(r * Math.sin(t)).toFixed(2)} ${(-r * Math.cos(t)).toFixed(2)}`; };
+  const lights = Array.from({ length: 24 }, (_, i) => { const a = i * Math.PI / 12; return `<circle cx="${(103 * Math.sin(a)).toFixed(1)}" cy="${(-103 * Math.cos(a)).toFixed(1)}" r="2.6" fill="#fff8d6"/>`; }).join('');
+  return `<circle r="108" fill="#f5c542"/>${lights}<g id="wr">${SL.map(([n, a0, a1, bg, fg]) => `<path d="M0 0L${P(a0)}A${r} ${r} 0 0 1 ${P(a1)}Z" fill="${bg}" stroke="#ffffff66" stroke-width="1"/><text transform="rotate(${(a0 + a1) / 2}) translate(0 -60) rotate(-90)" text-anchor="middle" dominant-baseline="central" fill="${fg}" font-size="${n.length > 9 ? 10.5 : 13}" font-weight="800" font-family="system-ui, sans-serif">${n}</text>`).join('')}</g><circle r="16" fill="#f5c542" stroke="#b8890f" stroke-width="3"/><circle r="6" fill="#b8890f"/>`;
+}
+function animRot(el, from, to, ms, ease) {
+  return new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); el.setAttribute('transform', `rotate(${from + (to - from) * ease(k)})`); if (k < 1) requestAnimationFrame(f); else res(); }; requestAnimationFrame(f); });
+}
+const eOut = k => 1 - Math.pow(1 - k, 3), eIO = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+
+function endParentWins() {
+  hud.hidden = true;
+  show(`<h2 class="t1">Ai câștigat, ${esc(S.name)}!</h2>
+  <p class="center">Premiul special: poți adăuga <b>o idee de cadou</b> pe listă. Dar roata alege care. 🎡</p>
+  <div class="wheelbox"><div class="pin"></div><svg viewBox="-112 -112 224 224" role="img" aria-label="Roata cadourilor">${wheelSVG()}</svg></div>
+  <p class="fineprint">*Roată certificată 100% corectă de Comitetul Spiridușilor de la Polul Nord.</p>
+  <div class="row"><button class="btn big gold" id="spin" type="button">Învârte roata! 🎡</button></div>
+  <div id="after"></div>`);
+  talk([['sad', 'Nuuu… Bine, bine. Ai câștigat cinstit.'], ['point', 'Hai, învârte roata. E complet corectă. Pe cuvânt. 😇']]);
+  $('#spin').onclick = spinWheel;
+}
+
+async function spinWheel() {
+  const btn = $('#spin'), g = $('#wr'), after = $('#after');
+  btn.disabled = true;
+  say('Și se învârteeee… 🎡', 'point');
+  await animRot(g, 0, 1774, RM ? 300 : 4800, eOut);
+  say('Șosete! 🧦 Perfect, exact ce…', 'smug');
+  await sleep(1200);
+  say('…stai… STAI…', 'shocked');
+  await animRot(g, 1774, 1789, RM ? 200 : 1900, eIO);
+  say('BMW?! 😱', 'shocked');
+  btn.parentNode.remove();
+  await sleep(900);
+  after.innerHTML = `<div class="card center"><div class="big-emoji">🚗</div><h2 class="t2">BMW!</h2><p>Roata a vorbit. Corect și cinstit.</p></div>`;
+  after.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+  await talk([['think', 'Hmm… problema e că un BMW nu prea încape sub brad.'], ['smug', 'Dar sunt o persoană rezonabilă. Așa că mă mulțumesc cu…']]);
+  after.insertAdjacentHTML('beforeend', `<h2 class="t2" style="margin-top:22px">…mă mulțumesc cu:</h2>
+    <div class="vouchers">${CONFIG.cadouri.map((g, i) => `<div class="vch" style="--r:${[-1.2, .8, -.5][i % 3]}deg"><span class="vt">Bon cadou</span><b>${esc(g.nume)}</b><small>${esc(g.nota)}</small></div>`).join('')}</div>
+    <div class="row"><button class="btn big gold" id="deal" type="button">Afacere! 🤝</button><button class="btn ghost" id="rv" type="button">Revanșă 😏</button></div>`);
+  after.querySelector('.vouchers').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  $('#rv').onclick = rematch;
+  $('#deal').onclick = e => { e.currentTarget.disabled = true; e.currentTarget.textContent = 'Afacere încheiată 🤝'; confetti(); say(CONFIG[S.who].final, 'wave'); };
+  say(`${CONFIG.cadouriText}! Și cum niciunul nu iese până la Crăciun, accept și bonuri. 😇`, 'cheer');
+}
+
+scrLetter();
+}
+</script>
+</body>
+</html>
